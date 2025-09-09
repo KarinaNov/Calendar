@@ -1,0 +1,223 @@
+.schedule-component {
+  padding: 20px;
+  font-family: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  max-width: 1200px;
+
+  .schedule-title {
+    color: #9e9e9e;
+    font-size: 18px;
+    font-weight: 400;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: 20px;
+    text-align: left;
+  }
+
+  .schedule-container {
+    background: white;
+    border-radius: 4px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+    overflow: hidden;
+  }
+
+  .schedule-grid {
+    user-select: none;
+  }
+
+  .time-header {
+    display: flex;
+    border-bottom: 1px solid #e0e0e0;
+
+    .day-code-header {
+      width: 80px;
+      height: 48px;
+    }
+
+    .all-day-header {
+      border: none;
+      min-width: 59px;
+      height: 48px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 12px;
+      font-weight: 500;
+      color: #757575;
+      text-align: center;
+      line-height: 1.2;
+      text-transform: uppercase;
+      span {
+        width: 30px;
+      }
+    }
+
+    .time-slot {
+      flex: 1;
+      min-width: 60px;
+      height: 48px;
+      display: flex;
+      align-items: center;
+      justify-content: flex-start;
+      padding: 0 15px;
+      font-size: 14px;
+      color: #757575;
+      font-weight: 400;
+      position: relative;
+      &::before {
+        content: "";
+        position: absolute;
+        left: 1px;
+        top: 25px;
+        bottom: 0px;
+        width: 1px;
+        background-color: #616161;
+      }
+
+      &:last-child {
+        border-right: none;
+      }
+    }
+  }
+
+  .day-row {
+    display: flex;
+    border-bottom: 1px solid #e0e0e0;
+
+    &:last-child {
+      border-bottom: none;
+    }
+
+    .day-label {
+      width: 80px;
+      min-width: 80px;
+      height: 48px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-right: 1px solid #e0e0e0;
+      font-size: 12px;
+      font-weight: 500;
+      color: #424242;
+      position: relative;
+
+      &:hover {
+        background-color: #f0f0f0;
+      }
+
+      &.selected {
+        background-color: #e7e7e7;
+        color: white;
+
+        &:hover {
+          background-color: #616161;
+        }
+      }
+    }
+    .all-day-cell {
+      flex: 1;
+      border: none;
+      min-width: 60px;
+      height: 48px;
+      border-right: 1px solid #e0e0e0;
+      cursor: pointer;
+      background-color: #ffffff;
+      transition: all 0.15s ease;
+      outline: none;
+
+      &:hover {
+        background-color: #f5f5f5;
+      }
+      &.selected {
+        background-color: #757575;
+        color: #fff;
+      }
+      &.selected:hover {
+        background-color: #616161;
+      }
+
+      .checkmark {
+        font-size: 14px;
+        font-weight: 700;
+      }
+    }
+
+    .hour-slot {
+      flex: 1;
+      min-width: 20px;
+      height: 48px;
+      border-right: 1px solid #e0e0e0;
+      cursor: pointer;
+      background-color: #ffffff;
+      transition: all 0.15s ease;
+
+      &:hover {
+        background-color: #f5f5f5;
+      }
+
+      &.selected {
+        background-color: #d1d1d1;
+
+        &:hover {
+          background-color: #616161;
+        }
+      }
+
+      &:last-child {
+        border-right: none;
+      }
+    }
+  }
+
+  .buttons {
+    display: flex;
+    justify-content: flex-end;
+    gap: 16px;
+    margin-top: 24px;
+
+    .btn {
+      padding: 12px 28px;
+      border: none;
+      border-radius: 4px;
+      cursor: pointer;
+      font-size: 13px;
+      font-weight: 500;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      transition: all 0.2s ease;
+      min-width: 120px;
+
+      &:disabled {
+        opacity: 0.6;
+        cursor: not-allowed;
+      }
+
+      &.btn-clear {
+        background-color: #9e9e9e;
+        color: white;
+
+        &:hover:not(:disabled) {
+          background-color: #757575;
+        }
+      }
+
+      &.btn-save {
+        background-color: #757575;
+        color: white;
+        min-width: 170px;
+
+        &:hover:not(:disabled) {
+          background-color: #616161;
+        }
+      }
+    }
+  }
+}
+
+// Prevent text selection during dragging
+.schedule-grid {
+  -webkit-user-select: none;
+  -moz-user-select: none;
+  -ms-user-select: none;
+  user-select: none;
+}
