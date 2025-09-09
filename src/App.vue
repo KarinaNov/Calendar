@@ -10,11 +10,17 @@ const onSave = (json) => store.save(json)
 </script>
 
 <template>
-  <p v-if="store.loading">Loading…</p>
-  <WeeklySchedule
-    v-else
-    v-model="store.schedule"
-    :saving="store.saving"
-    @save="onSave"
-  />
+  <div class="page">
+    <div v-if="store.loading" class="loading">
+      <div class="spinner" role="status" aria-live="polite" aria-label="Loading"></div>
+      <div class="loading-text">Loading…</div>
+    </div>
+
+    <WeeklySchedule
+      v-else
+      v-model="store.schedule"
+      :saving="store.saving"
+      @save="onSave"
+    />
+  </div>
 </template>
